@@ -8,7 +8,8 @@ description: Run and change the SignuDoc codebase locally — Node 24, Next.js 1
 SignuDoc is a **Next.js 16** App Router app (React 19, TypeScript) with
 **Better Auth**, **Postgres (`pg`)**, **Vercel Blob** (local disk in
 development), **Resend** for email, and PDF tooling (`pdf-lib`,
-`pdfjs-dist`). Target **Node.js 24** (see `.nvmrc`).
+`pdfjs-dist`). Target **Node.js 24** (see
+[.nvmrc](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/.nvmrc)).
 
 Canonical docs (upstream; works when this skill is copied alone):
 [docs/development.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/development.md),
@@ -99,7 +100,7 @@ Schema migrations are plain SQL under `db/migrations`, applied by
 Templates: Save as template on an envelope; "Send to many" takes a CSV (up to
 200 rows). Field and signing-order details:
 [docs/signing-order.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/signing-order.md)
-and the API guide.
+and the [API guide](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md).
 
 ## Storage and email in code
 
@@ -127,6 +128,8 @@ verify against
 If you touch Better Auth tables or plugins, run `npm run auth:generate` and
 update the committed migration.
 
-This repository's root `AGENTS.md` is maintained by Next.js for framework
-guidance under `node_modules/next/dist/docs/` — read those docs before
-assuming older Next.js APIs.
+This repository's root
+[AGENTS.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/AGENTS.md)
+is maintained by Next.js for framework guidance under
+`node_modules/next/dist/docs/` — read those docs before assuming older
+Next.js APIs.
