@@ -1,6 +1,6 @@
 ---
 name: signudoc-develop
-description: Run and change the SignuDoc codebase locally — Node 24, Next.js 16, Docker Postgres, npm scripts, tests, and project layout. Use when developing SignuDoc, fixing bugs, adding features, running lint/typecheck/tests, or navigating src/, db/, and e2e/. Prefer docs/development.md and CONTRIBUTING.md.
+description: Run and change the SignuDoc codebase locally — Node 24, Next.js 16, Docker Postgres, npm scripts, tests, and project layout. Use when developing SignuDoc, fixing bugs, adding features, running lint/typecheck/tests, or navigating src/, db/, and e2e/. Prefer https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/development.md and https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/CONTRIBUTING.md.
 ---
 
 # Develop SignuDoc
@@ -10,9 +10,12 @@ SignuDoc is a **Next.js 16** App Router app (React 19, TypeScript) with
 development), **Resend** for email, and PDF tooling (`pdf-lib`,
 `pdfjs-dist`). Target **Node.js 24** (see `.nvmrc`).
 
-Canonical docs: `docs/development.md`, `CONTRIBUTING.md`. Product behaviour
-for deploys and the public API belong in the `signudoc-deploy` and
-`signudoc-api` skills / those docs — do not reinvent them here.
+Canonical docs (upstream; works when this skill is copied alone):
+[docs/development.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/development.md),
+[CONTRIBUTING.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/CONTRIBUTING.md).
+Product behaviour for deploys and the public API belong in the
+`signudoc-deploy` and `signudoc-api` skills / those docs — do not reinvent
+them here.
 
 ## Local setup
 
@@ -38,7 +41,8 @@ instead of `db:start`.
 If `npm run dev` says Ready but sticks on Compiling on a slow disk, run the
 checkout from a fast local disk. Keep `.next` as a normal directory in the
 repo (do not symlink only `.next` elsewhere). Clearing `.next/dev` and
-restarting rebuilds the Turbopack cache — details in `docs/development.md`.
+restarting rebuilds the Turbopack cache — details in
+[docs/development.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/development.md).
 
 ## Scripts that matter
 
@@ -53,9 +57,11 @@ restarting rebuilds the Turbopack cache — details in `docs/development.md`.
 | `npm test`                                                 | Unit tests (`src/**/*.test.ts`, `db/**/*.test.mjs`)                 |
 | `npm run test:db`                                          | DB tests needing real Postgres (`*.dbtest.ts`)                      |
 | `npm run test:e2e`                                         | Playwright full send-and-sign flow                                  |
-| `npm run restore-backup`                                   | Restore from a daily backup Blob (see `docs/backup-and-restore.md`) |
+| `npm run restore-backup`                                   | Restore from a daily backup Blob (see [docs/backup-and-restore.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/backup-and-restore.md)) |
 
-Before a PR, CONTRIBUTING expects:
+Before a PR,
+[CONTRIBUTING](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/CONTRIBUTING.md)
+expects:
 
 ```bash
 npm run typecheck
@@ -91,8 +97,9 @@ Schema migrations are plain SQL under `db/migrations`, applied by
 6. Finalization seals the signed PDF and audit certificate
 
 Templates: Save as template on an envelope; "Send to many" takes a CSV (up to
-200 rows). Field and signing-order details: `docs/signing-order.md` and the
-API guide.
+200 rows). Field and signing-order details:
+[docs/signing-order.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/signing-order.md)
+and the API guide.
 
 ## Storage and email in code
 
@@ -106,7 +113,8 @@ API guide.
 
 ## Style for changes
 
-From CONTRIBUTING:
+From
+[CONTRIBUTING](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/CONTRIBUTING.md):
 
 - Small, focused components
 - Explicit server-side logic
@@ -114,8 +122,10 @@ From CONTRIBUTING:
 - Keep dependencies minimal
 
 Do not commit secrets. For auth/email/storage/production config changes,
-verify against `docs/self-hosting.md`. If you touch Better Auth tables or
-plugins, run `npm run auth:generate` and update the committed migration.
+verify against
+[docs/self-hosting.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md).
+If you touch Better Auth tables or plugins, run `npm run auth:generate` and
+update the committed migration.
 
 This repository's root `AGENTS.md` is maintained by Next.js for framework
 guidance under `node_modules/next/dist/docs/` — read those docs before

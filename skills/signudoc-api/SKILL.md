@@ -1,6 +1,6 @@
 ---
 name: signudoc-api
-description: Integrate with a SignuDoc install over /api/v1 — API keys (sdk_), create and send envelopes from PDFs, templates, webhooks (whsec_), and embedded signing. Use when the user wants to send documents from another app, poll or subscribe to envelope status, download signed PDFs or certificates, or embed the signing page. Prefer docs/api.md and the live OpenAPI at /api/v1/openapi.json on their install.
+description: Integrate with a SignuDoc install over /api/v1 — API keys (sdk_), create and send envelopes from PDFs, templates, webhooks (whsec_), and embedded signing. Use when the user wants to send documents from another app, poll or subscribe to envelope status, download signed PDFs or certificates, or embed the signing page. Prefer https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md and the live OpenAPI at /api/v1/openapi.json on their install.
 ---
 
 # SignuDoc API
@@ -9,8 +9,9 @@ The API lives on **your install** under `/api/v1` (for example
 `https://sign.example.com/api/v1`). Nothing goes through a SignuDoc cloud
 service. Within v1, fields are only added, never removed.
 
-Canonical guide: `docs/api.md`. Machine-readable: `GET /api/v1/openapi.json`
-(no auth).
+Canonical guide:
+[docs/api.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md).
+Machine-readable: `GET /api/v1/openapi.json` (no auth).
 
 ## Keys
 
@@ -152,6 +153,7 @@ resending.
 
 1. Confirm the install base URL and that you have a write-scoped `sdk_` key
    (or ask an admin to create one).
-2. Read `docs/api.md` for the exact shape you need; use OpenAPI for codegen.
+2. Read [docs/api.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/api.md)
+   for the exact shape you need; use OpenAPI for codegen.
 3. Prefer idempotent creates, verify webhook signatures, and never log full
    API keys or webhook secrets.

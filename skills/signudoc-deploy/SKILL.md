@@ -1,6 +1,6 @@
 ---
 name: signudoc-deploy
-description: Deploy and set up a SignuDoc e-signature install on Vercel (Neon Postgres, private Blob, Resend). Use when the user asks to deploy SignuDoc, self-host it, run first-time setup, configure sending email or a custom domain, lock down setup with SETUP_TOKEN, or keep an install up to date. Prefer docs/deploy-with-an-agent.md for browser-driven deploys and docs/self-hosting.md for every setting.
+description: Deploy and set up a SignuDoc e-signature install on Vercel (Neon Postgres, private Blob, Resend). Use when the user asks to deploy SignuDoc, self-host it, run first-time setup, configure sending email or a custom domain, lock down setup with SETUP_TOKEN, or keep an install up to date. Prefer https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/deploy-with-an-agent.md for browser-driven deploys and https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md for every setting.
 ---
 
 # Deploy SignuDoc
@@ -9,11 +9,11 @@ SignuDoc is an open-source e-signature app you run yourself. The supported
 path is **Deploy to Vercel**, which copies this repository into the person's
 GitHub account and wires Neon, private Vercel Blob, and Resend.
 
-Canonical docs in this repository:
+Canonical docs (upstream; works when this skill is copied alone):
 
-- Browser agent playbook: `docs/deploy-with-an-agent.md`
-- Full self-hosting guide: `docs/self-hosting.md`
-- Overview and cost notes: `README.md`
+- Browser agent playbook: [docs/deploy-with-an-agent.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/deploy-with-an-agent.md)
+- Full self-hosting guide: [docs/self-hosting.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md)
+- Overview and cost notes: [README.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/README.md)
 
 Do not invent env vars or store names. Prefer the docs above when unsure.
 
@@ -37,8 +37,9 @@ delete a project, store, or repository to "start over".
 
 ## One-click deploy
 
-Open the Deploy button URL from the README (repository
-`NYLLON-SOFTWARE/SignuDoc`). On the Vercel clone screen:
+Open the Deploy button URL from the
+[README](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/README.md)
+(repository `NYLLON-SOFTWARE/SignuDoc`). On the Vercel clone screen:
 
 1. Create the GitHub copy (private is fine).
 2. Add the three stores **in this order**, each on a free plan:
@@ -78,10 +79,10 @@ Vercel (Production, Secret) and redeploy. The setup page then requires it.
 | Goal                         | What to do                                                                                                                  |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Custom domain                | Add it in Vercel Domains, then redeploy so email links follow it.                                                           |
-| Clear Neon "Needs Attention" | Production-only + rotate Neon secrets; set `BETTER_AUTH_SECRET` first (`openssl rand -hex 32`). See `docs/self-hosting.md`. |
+| Clear Neon "Needs Attention" | Production-only + rotate Neon secrets; set `BETTER_AUTH_SECRET` first (`openssl rand -hex 32`). See [docs/self-hosting.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md). |
 | Updates                      | Settings → SignuDoc → Check for updates, or run the `Update SignuDoc` GitHub Action in their copy.                          |
-| Daily backups                | Second private Blob store → `BACKUP_BLOB_READ_WRITE_TOKEN` + `CRON_SECRET`. See `docs/backup-and-restore.md`.               |
-| SSO / 2FA / Part 11 / seals  | Optional env vars and Settings paths in `docs/self-hosting.md`.                                                             |
+| Daily backups                | Second private Blob store → `BACKUP_BLOB_READ_WRITE_TOKEN` + `CRON_SECRET`. See [docs/backup-and-restore.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/backup-and-restore.md).               |
+| SSO / 2FA / Part 11 / seals  | Optional env vars and Settings paths in [docs/self-hosting.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md).                                                             |
 
 ## Self-hosting outside Vercel
 
@@ -89,7 +90,8 @@ Possible but more work: you must provide Postgres, object storage, email,
 cron for cleanup/reminders/webhooks/backups, and correct client IP headers
 behind a reverse proxy (`CLIENT_IP_HEADER`, and `TRUSTED_PROXIES` when using
 `X-Forwarded-For`). Follow the "Self-hosting somewhere else" section in
-`docs/self-hosting.md` rather than improvising.
+[docs/self-hosting.md](https://github.com/NYLLON-SOFTWARE/SignuDoc/blob/main/docs/self-hosting.md)
+rather than improvising.
 
 ## Report back
 

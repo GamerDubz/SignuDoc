@@ -280,7 +280,9 @@ claude plugin install signudoc@signudoc
 ```
 
 Or copy the folders under [`skills/`](skills/) into your agent's skills
-directory.
+directory. Copied skills link to the upstream guides under
+[`docs/`](https://github.com/NYLLON-SOFTWARE/SignuDoc/tree/main/docs) on
+`NYLLON-SOFTWARE/SignuDoc`, so they stay usable without a full checkout.
 
 ## Learn more
 
